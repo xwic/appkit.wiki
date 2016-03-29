@@ -3,5 +3,38 @@ AppKit version 5.3 includes a new GenericEntityEditor, which is entirely based u
 The editor configuration is an XML file that needs to be registered for the entity in the [product.setup.xml](Product-Configuration) file like this:
 
 ```xml
+ ...
+      <entity class="de.xwic.demo.model.entities.IProduct" file="products/entities/product.xml">
+        <list file="products/listsetup/product-list.xml" />
+        <editor file="products/editors/product-editor.xml" /> <!-- The Editor Configuration -->
+      </entity>
+ ...
+```
 
+In the editor file, the layout of the editor is defined. The basic structure looks like this:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<editor xsi:noNamespaceSchemaLocation="editor.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <id>default</id>
+  <entity>de.xwic.sandbox.demoapp.model.entities.ICompany</entity>
+  <script><![CDATA[
+    // your script goes here..
+  ]]></script>
+
+  <templates>
+    <style id="field">
+      padding: 5;
+      width: 350;
+    </style>
+  </templates>
+
+  <layout>
+    <tab title="General">
+      <composite layout="grid" cols="2" style="padding: 2">
+        <label property="name"/>
+        <text property="name" template="field"/>
+      </composite>
+    </tab>
+  </layout>
+</editor>
 ```
