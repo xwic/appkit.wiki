@@ -1,0 +1,1 @@
+There few useful editor extensions that allow to extend and customize standard property editor behavior:
