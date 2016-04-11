@@ -4,9 +4,9 @@ In order to perform Entity validation extension need to implement de.xwic.appkit
 This extension point can be used for just "on load" or just "on save" validation (by default both valudated).
 This can be configured using mode attribute in extension configuration.
 The configuration sample can be used as:
-    <extension extensionPointId="editorValidator" id="companyBeforeSaveValidator"
+```xml<extension extensionPointId="editorValidator" id="companyBeforeSaveValidator"
 		className="de.xwic.sandbox.demoapp.ui.editext.companies.CompanyBeforeSaveValidatorExtension"
 		priority="0">
 		<attribute key="forEntity">de.xwic.sandbox.demoapp.model.entities.ICompany</attribute>
 		<attribute key="mode">onLoad</attribute>
-    </extension>
+```</extension>
