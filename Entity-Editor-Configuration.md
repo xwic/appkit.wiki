@@ -41,4 +41,4 @@ In the editor file, the layout of the editor is defined. The basic structure loo
 
 The layout of the editor - which fields are placed where etc. - is defined in the `layout` node. It must contain one or many `tab` elements, which may then contain further controls or composites. The layout is not defined by a VTL but through this configuration. At this point, only a TableLayout is supported with a specified number of columns. Any control placed into a container, will simply be rendered in the sequenced defined in the configuration. Containers may contain additional containers (nesting).
 
-You can find a list of available widgets here: [Widget List](Enity-Editor-Widget-List)
+You can find a list of available widgets here: [Widget List](Entity-Editor-Widget-List)
