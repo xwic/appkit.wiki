@@ -47,3 +47,20 @@ Sample:
     <text property = "name" template="field"/>
   </group>
 ```
+
+## Label
+
+**Tag:** `label`
+
+Simply displays a text, either a static text or the name of a property if specified. The property is relative to the entity being edited and may address child entities.
+
+Additional Attributes:
+* `title` - The text to display
+* `property` - The name of the property will be displayed, if no title is specified.
+
+Sample:
+```xml
+    <label property="name"/>
+    <label property="address.country"/>
+    <label title="Some static text"/>
+```
