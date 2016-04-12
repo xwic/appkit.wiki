@@ -12,7 +12,7 @@ Attributes:
 
 ## Composite
 
-Tag: `composite`
+**Tag:** `composite`
 
 A plain container that can host child controls and layout them given a specific rule set. Currently, all containers only support TableLayout, so that the `layout` attribute is actually ignored.
 
@@ -31,3 +31,19 @@ Sample:
    </composite>
 ```
 
+## Group
+
+**Tag:** `group`
+
+A group is a container that surrounds the content with a border and an optional title. It extends the `composite` widget, so it inherits those attributes.
+
+Additional Attributes:
+* `title` - The title to display in the group (plain text).
+
+Sample:
+```xml
+  <group title="General" layout="grid" cols="2" template="form" colWidth="150;-1">
+    <label property="name"/>
+    <text property = "name" template="field"/>
+  </group>
+```
