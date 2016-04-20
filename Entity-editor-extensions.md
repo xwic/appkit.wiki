@@ -1,5 +1,6 @@
 There few useful editor extensions that allow to extend and customize standard property editor behavior:
 * Custom entity actions 
+
 Editor form can be extended with custom actions for processing entity. It's rendered as button on form and custom
 implementation need to implement de.xwic.appkit.webbase.actions.ICustomEntityActionCreator interface.
 The configuration sample can be used as:
