@@ -3,6 +3,8 @@ There few useful editor extensions that allow to extend and customize standard p
 
 Editor form can be extended with custom actions for processing entity. It's rendered as button on form and custom
 implementation need to implement de.xwic.appkit.webbase.actions.ICustomEntityActionCreator interface.
+This extension will create instance de.xwic.appkit.webbase.actions.IEntityAction and register buttons on it.
+
 The configuration sample can be used as:
 ```xml
 <extension extensionPointId="entityEditorActions" id="companyPreviewAction"
@@ -12,7 +14,9 @@ The configuration sample can be used as:
 </extension>
 ```
 
-* Entity form event listener
+* Entity editor form event listener
+
+Entity editor form can provide few events like afterSave, entityLoaded, beforeSave, pagesCreated. Listener for those events can be extended via extension implementing de.xwic.appkit.webbase.editors.events.IEditorListenerFactory.
 
 The configuration sample can be used as:
 ```xml
@@ -26,7 +30,8 @@ The configuration sample can be used as:
 
 * Entity semantic validation
 
-In order to perform Entity validation extension need to implement de.xwic.appkit.webbase.editors.IEditorValidatorListener interface and register it in entensions.xml by extention point name "editorValidator".
+In order to perform Entity validation extension need to implement de.xwic.appkit.webbase.editors.IEditorValidatorListener interface and register it in entensions.xml by extention point name "editorValidator". Validation event contains validation result, entity model as source of event and type of validation (on save or on load). 
+
 The configuration sample can be used as:
 ```xml
 <extension extensionPointId="editorValidator" id="companyBeforeSaveValidator"
