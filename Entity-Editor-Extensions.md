@@ -1,9 +1,10 @@
-There few useful editor extensions that allow to extend and customize standard property editor behavior:
-* Custom entity actions in toolbar
+It is possible to extend the behavior of the Generic Entity Editor by creating extensions. There are several extension points available, that can be used.
 
-Editor form can be extended with custom actions with reference to current toolbar. It's rendered as button in toolbar and custom
-implementation need to extend de.xwic.appkit.webbase.editors.AbstractEntityEditorExtension abstract class.
-This extension can add items directly to current toolbar and register as them as buttons.
+## EntityEditorExtension
+
+This is the most generic way to add extensions to the editor, as the extension is initialized when an editor instance is created, allowing the extension to manipulate the editor or to listen to specific events. The other extensions described further below are much more specific.
+
+Implementation need to implement the `de.xwic.appkit.webbase.editors.IEntityEditorExtension` interface. A convenience abstract class `AbstractEntityEditorExtension` is also available.
 
 The configuration sample can be used as:
 ```xml
@@ -13,7 +14,7 @@ The configuration sample can be used as:
 			<attribute key="forEntity">de.xwic.sandbox.demoapp.model.entities.ICompany</attribute>
 </extension>
 ```
-* Custom entity action 
+## Custom entity action 
 
 Editor form can be extended with custom actions for processing entity. It's rendered as button on form and custom
 implementation need to implement de.xwic.appkit.webbase.actions.ICustomEntityActionCreator interface.
@@ -28,7 +29,7 @@ The configuration sample can be used as:
 </extension>
 ```
 
-* Entity editor form event listener
+## Entity editor form event listener
 
 Entity editor form can provide few events like afterSave, entityLoaded, beforeSave, pagesCreated. Listener for those events can be extended via extension implementing de.xwic.appkit.webbase.editors.events.IEditorListenerFactory.
 
@@ -42,7 +43,7 @@ The configuration sample can be used as:
 ```
 
 
-* Entity semantic validation
+## Entity semantic validation
 
 In order to perform Entity validation extension need to implement de.xwic.appkit.webbase.editors.IEditorValidatorListener interface and register it in entensions.xml by extention point name "editorValidator". Validation event contains validation result, entity model as source of event and type of validation (on save or on load). 
 
