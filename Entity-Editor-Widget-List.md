@@ -64,3 +64,35 @@ Sample:
     <label property="address.country"/>
     <label title="Some static text"/>
 ```
+
+## Text
+
+To be done
+
+## Picklist Combo
+
+To be done
+
+## Picklist Radio
+
+To be done
+
+## Picklist Checkbox Group
+
+To be done
+
+## Numeric Input
+
+To be done 
+
+## Date
+
+To be done
+
+## Custom Control
+
+To be done
+
+## Entity Reference/Lookup
+
+To be done 
