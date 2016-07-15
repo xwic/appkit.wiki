@@ -87,15 +87,48 @@ Sample:
 
 ## Picklist Combo
 
-To be done
+**Tag:** `plCombo`
+
+Creates a Combo control with the picklist entries of the referenced property. The framework will determine the picklist to use based on the entity configuration. This means it only works if the entity configuration properly specifies the picklist ID used by the property.
+
+Additional Attributes:
+* `property` - The name of the property that contains the data to be displayed/edited.
+
+Sample:
+```xml
+    <plCombo property="status"/>
+```
+
 
 ## Picklist Radio
 
-To be done
+**Tag:** `plRadio`
+
+Creates a RadioGroup control with the picklist entries of the referenced property. The framework will determine the picklist to use based on the entity configuration. This means it only works if the entity configuration properly specifies the picklist ID used by the property.
+
+Additional Attributes:
+* `property` - The name of the property that contains the data to be displayed/edited.
+* `cols`- Can restrict the number of columns used by the RadioGroup control.
+
+Sample:
+```xml
+    <plRadio property="status" cols="2"/>
+```
 
 ## Picklist Checkbox Group
 
-To be done
+**Tag:** `plCheck`
+
+Creates a CheckboxGroup control with the picklist entries of the referenced property. This can be used for properties of type `Set<IPicklistEntry>`. The framework will determine the picklist to use based on the entity configuration. This means it only works if the entity configuration properly specifies the picklist ID used by the property.
+
+Additional Attributes:
+* `property` - The name of the property that contains the data to be displayed/edited.
+* `cols`- Can restrict the number of columns used by the CheckboxGroup control.
+
+Sample:
+```xml
+    <plCheck property="type" cols="2"/>
+```
 
 ## Numeric Input
 
