@@ -132,15 +132,52 @@ Sample:
 
 ## Numeric Input
 
-To be done 
+**Tag:** `number`
+
+Creates an input field to enter numeric values (NumericInputBox).
+
+Additional Attributes:
+* `property` - The name of the property that contains the data to be displayed/edited.
+* `format`- Basic format settings that will also default number of decimal places, can be `long` or `double`.
+* `decimalPoint` - Number of decimal points to display. Will override whatever it defaults to from the `format` setting
+* `currencySymbol` - A currency symbol that is displayed along the number
+* `currencySymbolPlacement` - On which side to display the currency symbol. Can be either `RIGHT` or `LEFT`
+
+Sample:
+```xml
+    <number property = "annualRevenue" format="double" currencySymbolPlacement="LEFT" currencySymbol="&#36;"/>
+```
 
 ## Date
 
-To be done
+**Tag:** `date`
+
+Creates a field to display/edit a date, time or date and time value. The type of value is determined on the datetype setting of the property in the entity configuration. It can however be over-riden by specifying the mode on the element.
+
+Additional Attributes:
+* `property` - The name of the property that contains the data to be displayed/edited.
+* `mode` - Optional: override the type of input field to generate. Can be ´TIME´ or ´DATETIME´.
+
+Sample:
+```xml
+    <date property="startDate"/>
+    <date property="received" mode="DATETIME"/>
+```
 
 ## Custom Control
 
-To be done
+**Tag:** `custom`
+
+Create a custom control using the specified extension id. Custom controls need to be registered as extensions to the editor, so that they can be referenced here. For this, a custom ´de.xwic.appkit.webbase.editors.builders.Builder<T>´ has to be implemented and registered to the extension point ´entityEditorBuilder´.
+
+Additional Attributes:
+* `property` - The name of the property that contains the data to be displayed/edited.
+* `extension` - The extension id of the custom control builder.
+
+Sample:
+```xml
+    <custom extension="phoneDialInput" property="phone1" template="field"/>
+```
 
 ## Entity Reference/Lookup
 
