@@ -168,7 +168,7 @@ Sample:
 
 **Tag:** `custom`
 
-Create a custom control using the specified extension id. Custom controls need to be registered as extensions to the editor, so that they can be referenced here. For this, a custom ´de.xwic.appkit.webbase.editors.builders.Builder<T>´ has to be implemented and registered to the extension point ´entityEditorBuilder´.
+Create a custom control using the specified extension id. Custom controls need to be registered as extensions to the editor, so that they can be referenced here. For this, a custom `de.xwic.appkit.webbase.editors.builders.Builder<T>` has to be implemented and registered to the extension point `entityEditorBuilder`.
 
 Additional Attributes:
 * `property` - The name of the property that contains the data to be displayed/edited.
@@ -181,4 +181,15 @@ Sample:
 
 ## Entity Reference/Lookup
 
-To be done 
+**Tag:** `entity`
+
+Create a field that displays the title of a referenced entity and allows the user to select a different one. It creates a Lazy-Loading lookup field to search for an entry based on its ´defaultDisplayProperty´. 
+
+Additional Attributes:
+* `property` - The name of the property that contains the data to be displayed/edited.
+* `extension` - The extension id of the custom control builder.
+
+Sample:
+```xml
+    <entity property="customer"/>
+```
