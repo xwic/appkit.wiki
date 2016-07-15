@@ -67,7 +67,23 @@ Sample:
 
 ## Text
 
-To be done
+**Tag:** `text`
+
+Creates a text input box field to input plain text. Can be single or multi line.
+
+Additional Attributes:
+* `property` - The name of the property that contains the data to be displayed/edited.
+* `multiline`- Set to `true` to create a multiline input field. Default is `false`.
+* `regExPattern` - Validation pattern - currently not supported.
+* `readonly`- Create the field in forced read-only mode.
+
+Sample:
+```xml
+    <text property="name"/>
+    <text property="address.notes" multiline="true"/>
+    <text property="notes" multiline="true" style="width: 600; height: 180"/>
+```
+
 
 ## Picklist Combo
 
