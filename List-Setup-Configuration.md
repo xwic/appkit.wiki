@@ -46,7 +46,7 @@ Example Content:
 
 In the `<table>` tag, you need to specify the fully qualified entity name in `type` and an id. The id should be `default` if you have just one list. If you want to configure more than one, you can enter a custom name that you later reference when creating the EntityTable control with its configuration.
 
-If you are using multiple list setups per entity, you can extend an existing list using the `extends` attribute on the <table/> tag. You simply specify the id of the listview you want to extend. This way you can create a base list with common columns and then just create list profiles for specific use-cases.
+If you are using multiple list setups per entity, you can extend an existing list using the `extends` attribute on the `<table/>` element. You simply specify the id of the listview you want to extend. This way you can create a base list with common columns and then just create list profiles for specific use-cases.
 
 ### Actions
 
