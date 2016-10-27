@@ -48,3 +48,7 @@ The configuration is loaded during startup and remains cached. If changes are ma
   setup.getProperty("custom.property"); // returns SomeValue
 ```
 
+The documentation is not yet complete, but you already find details about...
+
+* [List Setup Configuration](List-Setup-Configuration)
+* [Entity Editor Configuration](Entity-Editor-Configuration)
