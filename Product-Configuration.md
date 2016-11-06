@@ -82,8 +82,50 @@ In addition, you can optionally specify for each entity [List Setup Configuratio
 
 ### Resources
 
+A resource is simply a file, that is known to the configuration under an id and that can be accessed in the code. The file needs to be in the same directory or one of its sub-directories of the product configuration file itself. By specifying it in the product configuration, it becomes part of the entire configuration set and will therefore be copied by remote clients when they cache the configuration.
 
+They are configured as child nodes of the `domain` tag like this:
+```xml
+<domain id="product">
+    ...
+    <resource id="myXlsTemplate" file="product/tpl/base-template.xlsx"/>
+</domain>
+```
+In the code, you can read the file like this:
 
+```java
+Setup setup = ConfigurationManager.getSetup();
+Domain domain = setup.getDomain("product");
+Resource myResource = domain.getResource("myXlsTemplate");
+URL location = myResource.getLocation();
+InputStream in = location.openStream();
+```
+
+### Bundles
+
+A Bundle is simply a file that specifies labels in different languages. You only specify the base name of the bundle, i.e. `<bundle basename="product/myentities"/>` and the system will then search for a bundle file in each language it knows about. So if you specified languages `en` and `de`, it will look for the following files:
+
+* product/myentities_en.properties
+* product/myentities_de.properties
+
+So it automatically appends `_<lang_id>.properties` to the filename. If a default language is specified, you do not have to create a file for each language, only for the default language.
+
+Bundles are being used by the framework to display labels etc. in generic components. While you can specify any key value that you like, the framework defines some standard names for entities and their attributes. The classname of the entity is the name of the entity itself. The classname + the property name is the name of the property. For example:
+
+```
+de.xwic.sandbox.demoapp.model.entities.IContact=Contact
+de.xwic.sandbox.demoapp.model.entities.IContact.title=Title
+```
+
+## Properties
+
+It is possible to specify simple key:value properties in the configuration under the `<properties>` tag. For example:
+```xml
+  <properties>
+    <property key="custom.property">SomeValue</property>
+  </properties>
+```
+The values are read with the `setup.getProperty("key")` method.
 
 ***
 
