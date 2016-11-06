@@ -76,7 +76,7 @@ So here is a snippit how it looks like:
 </entities>
 ```
 
-Each entity that is used in the application needs to be specified. In it's most simple way, you can just specify the class of the interface and that's it. In that case, the framework will discover the properties of the entities by itself. If however you want to specify additional details, you need to reference an extra file in the `file` attribute that contains the [EntityDescriptor](EntityDescriptor).
+Each entity that is used in the application needs to be specified. In it's most simple way, you can just specify the class of the interface and that's it. In that case, the framework will discover the properties of the entities by itself. If however you want to specify additional details, you need to reference an extra file in the `file` attribute that contains the [EntityDescriptor](EntityDescriptor-File).
 
 In addition, you can optionally specify for each entity [List Setup Configurations](List-Setup-Configuration) and [Editor Configurations](Entity-Editor-Configuration).
 
