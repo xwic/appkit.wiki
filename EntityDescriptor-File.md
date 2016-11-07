@@ -49,3 +49,19 @@ Note that merging the template with the object can be a costly operation if i.e.
 
 ## Property
 
+Each property of the entity can be defined with additional attributes:
+
+* `name` - The Java Bean conform name of the property
+* `maxLength` - The maximum number of characters allowed
+* `required` - Set to `true` if it is mandatory for users to enter a value into that field
+* `lazy` - Set to `true` if a reference to another entity can be loaded only if it is accessed. Applies only to proxies managed by the framework, not the ORM layer (i.e. Hibernate).
+* `hidden` - Set to `true` to hide the property from users, i.e. in Column Selectors or admin functions
+* `onRefDelete` - Specify the policy the framework should apply if the entity referenced by this property is deleted (soft delete). Can be either `deny` (Do not allow the other object to be deleted),  `delete` (Also delete this object), `clear` (set the property to `null`, effectively removing the reference) or `ignore`. 
+* `datetype` - How to display/edit a property with type `java.util.Date`. Possible values are: `date`, `datetime`, `time`
+* `picklistId` - The id of the picklist to be used for this property (applies only to IPicklistEntry type properties)
+
+## Default Picklist Entries
+
+Some Picklists are being managed by an administrator with custom values, others are used for more internal use such as a project status. In the later case, it is important that each PicklistEntry exists in the database that is expected by the application. Therefore it is possible to configure default picklist entries directly in the EntityDescriptor. Those defined here will be created by the installer during an update. In the example at the top of the page you see how this is done.
+
+Note that the installer will not *remove* any picklist entries that are not specified in here. It will only create those that do not exist yet.
