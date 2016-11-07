@@ -131,5 +131,6 @@ The values are read with the `setup.getProperty("key")` method.
 
 See More:
 
+* [Entity Descriptor](EntityDescriptor-File)
 * [List Setup Configuration](List-Setup-Configuration)
 * [Entity Editor Configuration](Entity-Editor-Configuration)
