@@ -8,7 +8,44 @@ Here is an example of an Entity Descriptor file:
     <title>${name}</title>
     <property name="name" maxLength="100" required="true" />
     <property name="customerSince" datetype="date" />
+    <property name="bizCategory" picklistId="company.bizCategory" required="true">
+      <picklistentry key="car" index="10">
+        <name lang="en">Cars</name>
+        <name lang="de">Autos</name>
+      </picklistentry>
+      <picklistentry key="finance" index="20">
+        <name lang="en">Finance</name>
+        <name lang="de">Finanzen</name>
+      </picklistentry>
+    </property>
   </entity>
 </entities>
 ```
+
+## Entity
+
+The root node of the XML is `<entities>`, which must have only *one* `<entity>` node. The `<entity>` node has the following attributes:
+
+* `class` - The classname of the entity, which actually the primary interface. This is required.
+* `autoLoadProperties` - Optional, defaults to false. The framework will discover the properties on the entity class via reflection if this is set to `true`.
+* `hidden` - Set to true if the entity should be hidden from users/administrators in admin UIs etc. Defaults to false.
+* `history` - Set to true if changes should be tracked in a history. Will only work if the entity and DAO also supports this. 
+* `replicationOrder`- Hint in which order the entities should be replicated.
+* `defaultDisplayProperty` - Specifies which property should be best used to represent the entity. This is used by the EntityTable viewer to determine which property to sort/search by if an entity is referenced in a column profile without specifying a specific property.
+
+The `<entity>` node may contain a `title` and `property` nodes.
+
+## Title
+
+Certain components like the Entity Selector need to display a text representing the entity. They use the method `buildTitle(..)` on the entities DAO. To customize the result, you can either override this method in the DAO or simply specify a title pattern in the entity descriptor. The pattern is a string that contains property references like this:
+
+`${lastname}, ${firstname}`
+
+You can also walk down referenced objects by separating the properties with a dot:
+
+`${customer.name}`
+
+Note that merging the template with the object can be a costly operation if i.e. other objects need to be loaded as the template parser walks down the path. Therefore it is not advised to use it in like EntityTable where this may called 500 times.
+
+## Property
 
