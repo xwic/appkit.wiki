@@ -48,3 +48,7 @@
  * Pop-up window
     * Explain the DialogContent
     * How to create an inner container and layout it with a VTL file
+
+**Advanced UI**
+
+ * Entity Generator
