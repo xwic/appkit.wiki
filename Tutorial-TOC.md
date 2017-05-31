@@ -49,6 +49,6 @@
     * Explain the DialogContent
     * How to create an inner container and layout it with a VTL file
 
-**Advanced UI**
+**Advanced Backend**
 
  * Entity Generator
