@@ -40,3 +40,39 @@ Note that in this example, only a few details are specified. Things like the col
 
 # Setup the Generator
 
+The generator itself is part of the `appkit-dev` module of the framework. If you have the AppKit code checked out from GitLab, you will have this module also in your workspace so that you can run the Generator from it.
+
+What you need next is to create a folder where you place your model configuration and the settings for the Generator. An ideal place would be your model project, as you can then check-in the model configuration together with the rest of your model code into your source control system. So let's assume you create a folder `modeldef` in the root of your model project. Into this folder, add 3 files:
+
+`akdev.properties` defines where the generated files should be placed in. The below configuration puts the files into the current folder. The long-term idea for the Generator is to write the files directly into your project/config folders, but as of right now it simply overrides most of the files, so its better to generate the files into some other folders and just copy into your project what you want:
+
+````
+# akdev.properties
+# base configuration required by AppKitConsole to handle your project
+root=.
+src.foldername=src
+config.folder=server/web_app/config
+````
+
+`log4j.properties` is used to initialize the logger. You can copy the one from the appkit-dev project (in folder test-config) if you do not have one handy.
+
+Now the last file that you need is your model configuration. Let's name it `mymodule.model.xml` and add the very basics:
+````
+<model>
+	<domain>MyModule</domain>
+ 	<project>MyModule-model</project>
+ 	<package>com.yourdomain.mymodule.model</package>
+	
+	<entities>
+	<entities>
+</model>
+````
+
+This is enough to get you started. Setup a run configuration or script to run the Generator:
+
+* Project: `appkit-dev`
+* Main class: `de.xwic.appkit.dev.cli.Launch`
+* Working directory: Your `modeldef ` folder. If you create a script, run it from the modeldef folder
+* Program arguments: `build mymodule.model.xml -all`
+
+That´s it! You can now start to define your model and run the Generator as often as you like to see the output
