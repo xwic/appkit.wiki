@@ -75,4 +75,7 @@ This is enough to get you started. Setup a run configuration or script to run th
 * Working directory: Your `modeldef ` folder. If you create a script, run it from the modeldef folder
 * Program arguments: `build mymodule.model.xml -all`
 
-That´s it! You can now start to define your model and run the Generator as often as you like to see the output
+That´s it! You can now start to define your model and run the Generator as often as you like to see the output. Read the [Entity Generator Model Definition](Entity-Generator-Model-Definition) to learn about the details of what can be configured.
+
+### Custom Java Headers
+If you want to customize the headers in the generated Java files, you can place your own header template into your modeldef folder. Just add a subfolder `tpl` into your `modeldef` folder and add the file `java_header.vtl`. The content of the file will be added to each generated Java file right at the beginning of the file.
