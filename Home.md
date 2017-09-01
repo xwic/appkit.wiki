@@ -4,5 +4,6 @@ To get started, it is best to check-out the xwic/sandbox project, which is a dem
 
 * [The Product Configuration](Product-Configuration)
 * [Editor Configuration](Entity-Editor-Configuration)
+* [How to generate a whole data model, editors and lists using the Entity Generator](Entity-Generator)
 * [Enable ConfigDump Servlet](Enable-ConfigDump-Servlet)
 * [Upgrade Notes - Next Release](Upgrade-Notes-Next-Release)
