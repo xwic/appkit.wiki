@@ -18,7 +18,7 @@ Here is what it can create for you:
 
 The generator is following the best-practice guides when creating those files, like adding constants for picklist entries. Here is an example of such a model config file the generator uses:
 
-````
+````xml
 <model>
 	<domain>demo</domain>
  	<project>demo-model</project>
@@ -57,7 +57,7 @@ config.folder=server/web_app/config
 `log4j.properties` is used to initialize the logger. You can copy the one from the appkit-dev project (in folder test-config) if you do not have one handy.
 
 Now the last file that you need is your model configuration. Let's name it `mymodule.model.xml` and add the very basics:
-````
+````xml
 <model>
 	<domain>MyModule</domain>
  	<project>MyModule-model</project>
