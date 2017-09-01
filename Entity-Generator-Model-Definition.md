@@ -44,3 +44,22 @@ Structure:
         </property>
     </entity>
 ````
+
+### entity
+
+* `name` - the name of the entity in a Java conform fashion. Mandatory attribute
+* `defaultDisplayProperty` - You can configure a single property from the Entity to be used to display the name when the Entity should be represented in human readable format. This property is also used for sorting and searching if it is referenced as Entity in a list profile. So it's always good to specify it where possible
+* `description` - The description will be placed in the JavaDoc of the entity classes
+* `idColumn` - The name of the entities primary key column in the database. Defaults to _TABLENAME_ + _ID
+* `table` - The database table name for the entity. Defaults to a database style name of the entity name if not specified
+
+### property
+
+* `name` - the name of the property in Java conform property fashion. Mandatory attribute
+* `type` - the type of the property. Any value that is not recognized is treated as another entity in the same module/package. Special values are:
+    * int, double, long, boolean, float
+    * String, Integer, Double, Boolean, Date, BigNumber, Float
+    * Mitarbeiter
+    * IPicklistEntry
+* `required` (`true`|`false`) - marks the property as required in the configuration, so that the editor will show an error if no value is filled in
+* `lazy` (`true`|`false`) - Relevant for entity references in the Hibernate mapping configuration. This value is true by default. If set to false, Hibernate is advised to 
