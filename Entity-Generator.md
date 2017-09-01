@@ -64,7 +64,7 @@ Now the last file that you need is your model configuration. Let's name it `mymo
  	<package>com.yourdomain.mymodule.model</package>
 	
 	<entities>
-	<entities>
+	</entities>
 </model>
 ````
 
