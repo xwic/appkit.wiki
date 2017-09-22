@@ -52,6 +52,7 @@ Structure:
 * `description` - The description will be placed in the JavaDoc of the entity classes
 * `idColumn` - The name of the entities primary key column in the database. Defaults to _TABLENAME_ + _ID
 * `table` - The database table name for the entity. Defaults to a database style name of the entity name if not specified
+* `history` - Set to true so that each version of the entity will be kept in a separate history table. Generates the required DAO and entity classes accordingly
 
 ### property
 
