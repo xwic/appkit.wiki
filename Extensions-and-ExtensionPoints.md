@@ -24,7 +24,7 @@ public final static String EP_ID = "MyExtensionPoint";
 List<IExtension> extensions = ExtensionRegistry.getInstance().getExtensions(EP_ID);
 for (IExtension ext : extensions) {
     String someAttribute = ex.getAttribute("forEntity");
-    IMyExtension myExtension = ex.createExtensionObject();  // create a new instance
+    IMyExtension myExtension = (IMyExtension)ex.createExtensionObject();  // create a new instance
     myExtension.doSomething();
 }
 
