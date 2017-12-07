@@ -67,6 +67,7 @@ Structure:
 * `column`- The name of the column in the database. Defaults to the name of the property in database style
 * `multivalue` (`true`|`false`) - If set to true, generates a Set<?> of the type specified. Primarily used for PicklistEntry type properties. Works also with other entities, but there is no editor support for those.
 * `picklistId` - On properties of type `IPicklistEntry`, you can specify the picklist ID you want to use. If not specified, will default to `EntityName.PropertyName`
+* `length` - The maximum length of the string. Set this to `max` to create a CLOB without size limitations in the UI
 
 ### picklistEntry
 
