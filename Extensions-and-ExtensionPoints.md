@@ -1,4 +1,8 @@
-AppKit supports a generic way to extend the functionality of components, called Extensions, which are linked to Extension Points. This allows a late binding of components that get discovered at runtime. The central element is the `ExtensionRegistry`, which discovers all available extensions and extension points at application startup. It simply searches for all `extensions.xml` files in the classpath. This way, a module can be "plugged" into another module by simply adding it to the classpath.
+AppKit supports a generic way to extend the functionality of components, called Extensions, which are linked to Extension Points. This allows a late binding of components that get discovered at runtime. 
+
+The central element is the `ExtensionRegistry`, which discovers all available extensions and extension points at application startup. It simply searches for all `extensions.xml` files in the classpath. 
+
+This way, a module can be "plugged" into another module by simply adding it to the classpath.
 
 ## Extensions
 
